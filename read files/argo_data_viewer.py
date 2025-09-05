@@ -324,3 +324,36 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+"""
+1. Database Summary
+    Shows total number of floats and profiles
+    Data period coverage
+    Geographic coverage (lat/lon ranges)
+2. Float Details
+    Complete metadata for each float
+    Project information, PI name
+    Launch date and location
+    Platform type and serial numbers
+    Profile counts per float
+3. Profile Summary
+    View profile listings (all or specific float)
+    Cycle numbers, dates, and locations
+    Customizable display limits
+4. Measurement Data
+    Detailed oceanographic measurements for specific profiles
+    Pressure, temperature, and salinity arrays
+    Depth-based display (pressure converted to approximate depth)
+    Customizable depth limits
+5. CSV Export
+    Export data for specific floats or all data
+    Includes metadata and measurement arrays
+    Timestamped filenames
+6. Interactive Menu
+    User-friendly command-line interface
+    Error handling and validation
+    Clean, organized output with emojis
+"""

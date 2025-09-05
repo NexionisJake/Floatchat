@@ -1,28 +1,54 @@
-# 🌊 Argo Oceanographic Data Analysis Project - Beginner's Guide
+# 🌊 FloatChat - AI-Powered Oceanographic Data Analysis - Beginner's Guide
 
-Welcome to the Argo oceanographic data analysis project! This guide will help you understand what this project does, how it's organized, and how to run everything on your computer using VS Code.
+Welcome to FloatChat! This guide will help you understand what this AI-powered project does, how it's organized, and how to run everything on your computer using VS Code. **Now with Google Gemini Pro AI integration for natural language queries!**
 
 ## 📋 Table of Contents
 1. [What is This Project?](#what-is-this-project)
-2. [Directory Structure Explained](#directory-structure-explained)
-3. [Prerequisites & Setup](#prerequisites--setup)
-4. [Step-by-Step Installation Guide](#step-by-step-installation-guide)
-5. [How to Run the Python Scripts](#how-to-run-the-python-scripts)
-6. [Understanding Each Script](#understanding-each-script)
-7. [Troubleshooting Common Issues](#troubleshooting-common-issues)
-8. [Next Steps](#next-steps)
+2. [NEW: AI-Powered Features](#new-ai-powered-features)
+3. [Directory Structure Explained](#directory-structure-explained)
+4. [Prerequisites & Setup](#prerequisites--setup)
+5. [Step-by-Step Installation Guide](#step-by-step-installation-guide)
+6. [How to Use the AI API](#how-to-use-the-ai-api)
+7. [Traditional Python Scripts](#traditional-python-scripts)
+8. [Understanding Each Script](#understanding-each-script)
+9. [Troubleshooting Common Issues](#troubleshooting-common-issues)
+10. [Next Steps](#next-steps)
 
 ---
 
 ## 🤔 What is This Project?
 
-This project analyzes **Argo oceanographic data**. Argo is a global network of robotic floats that collect data about ocean temperature, salinity, and pressure. These floats dive deep into the ocean and surface periodically to transmit data via satellite.
+This project analyzes **Argo oceanographic data** using **artificial intelligence**. Argo is a global network of robotic floats that collect data about ocean temperature, salinity, and pressure. These floats dive deep into the ocean and surface periodically to transmit data via satellite.
 
 **What this project does:**
-- Reads oceanographic data from NetCDF files (a scientific data format)
-- Stores the data in a PostgreSQL database
-- Provides tools to visualize and analyze ocean data
-- Helps scientists understand ocean conditions and climate patterns
+- 🤖 **AI-Powered Queries**: Ask questions in natural language like "How many floats are in the database?"
+- 📊 **Smart Data Analysis**: Get instant insights using Google Gemini Pro AI
+- 🗄️ **Database Storage**: Stores data in PostgreSQL for efficient querying
+- 🌐 **Web API**: Provides a modern REST API for data access
+- 📈 **Traditional Analysis**: Includes Python scripts for detailed analysis
+- 🔍 **Data Import**: Reads oceanographic data from NetCDF files
+
+---
+
+## 🆕 NEW: AI-Powered Features
+
+### What Makes This Special?
+
+Instead of writing complex database queries, you can now ask questions in plain English:
+
+**Examples:**
+- ❓ "How many floats are in the database?"
+- ❓ "Show me temperature data for float 1902673"
+- ❓ "What are the launch locations of all floats?"
+- ❓ "Give me all platform numbers"
+
+The AI (Google Gemini Pro) understands your question, converts it to SQL, runs the query, and returns the results!
+
+### Technology Stack:
+- 🤖 **Google Gemini Pro**: Free AI model for natural language understanding
+- ⚡ **FastAPI**: Modern Python web framework
+- 🗄️ **PostgreSQL**: Robust database for oceanographic data
+- 🐍 **Python**: Data processing and analysis
 
 ---
 
@@ -31,32 +57,38 @@ This project analyzes **Argo oceanographic data**. Argo is a global network of r
 Let's break down what each folder and file does:
 
 ```
-SIH/                                    # Main project folder
-├── idea/                              # Project documentation and images
-│   └── ss/
-│       └── wow factors.png           # Screenshots or presentation materials
+FloatChat/                                # Main project folder
+├── backend/                             # 🆕 AI-powered API server
+│   ├── main.py                         # FastAPI application with Gemini AI
+│   ├── requirements.txt                # Backend dependencies
+│   ├── test_api.py                     # API testing scripts
+│   └── README.md                       # Backend documentation
 │
-├── raw data/                         # Original oceanographic data files
-│   ├── 1902670_meta.nc              # Metadata for float 1902670
-│   └── 1902673/                     # Data for float 1902673
-│       ├── 1902673_meta.nc          # Float metadata
-│       ├── 1902673_prof.nc          # Profile data (temperature, salinity, etc.)
-│       ├── 1902673_tech.nc          # Technical data
-│       └── profiles/                # Individual profile files
-│           ├── D1902673_001.nc      # Descent profiles (D = Down)
-│           ├── R1902673_059.nc      # Real-time profiles (R = Real-time)
+├── idea/                               # Project documentation and images
+│   └── ss/
+│       └── wow factors.png             # Screenshots or presentation materials
+│
+├── raw data/                           # Original oceanographic data files
+│   ├── 1902670_meta.nc                # Metadata for float 1902670
+│   └── 1902673/                       # Data for float 1902673
+│       ├── 1902673_meta.nc            # Float metadata
+│       ├── 1902673_prof.nc            # Profile data (temperature, salinity, etc.)
+│       ├── 1902673_tech.nc            # Technical data
+│       └── profiles/                   # Individual profile files
+│           ├── D1902673_001.nc        # Descent profiles (D = Down)
+│           ├── R1902673_059.nc        # Real-time profiles (R = Real-time)
 │           └── ... (many more files)
 │
-├── raw data/read files/              # Helper scripts for reading raw data
-│   ├── 1902670_meta.py              # Script to read specific float metadata
-│   └── requirements.txt             # Required Python packages
+├── raw data/read files/                # Helper scripts for reading raw data
+│   ├── 1902670_meta.py                # Script to read specific float metadata
+│   └── requirements.txt               # Required Python packages
 │
-└── read files/                       # Main Python scripts
-    ├── argo_importer.py             # Imports data from NetCDF to database
-    ├── argo_data_viewer.py          # Views and analyzes stored data
-    ├── read_nc_files.py             # Simple NetCDF file reader
-    ├── .env                         # Database connection settings
-    └── requirements.txt             # Python packages needed
+└── read files/                         # Data processing scripts
+    ├── argo_importer.py               # Imports data from NetCDF to database
+    ├── argo_data_viewer.py            # Views and analyzes stored data
+    ├── read_nc_files.py               # Simple NetCDF file reader
+    ├── .env                           # 🆕 Database + AI API configuration
+    └── requirements.txt               # Python packages needed
 ```
 
 ### File Types Explained:
@@ -76,11 +108,20 @@ Before you start, make sure you have:
 2. **VS Code** - Code editor (you already have this!)
 3. **PostgreSQL** - Database to store the oceanographic data
 4. **Git** - For version control (optional but recommended)
+5. **🆕 Google Account** - For free Gemini AI API access
+
+### 🆕 NEW: Get Your Free Google Gemini API Key
+1. **Visit**: https://aistudio.google.com/
+2. **Sign in** with your Google account
+3. **Create API Key**: Click "Get API Key" → "Create API Key" 
+4. **Copy the key** (starts with "AIza...")
+5. **Free Tier**: 15 requests per minute, 1,500 per day (perfect for development!)
 
 ### VS Code Extensions (Recommended):
 - Python extension by Microsoft
 - PostgreSQL extension by Microsoft (for database viewing)
 - Python Environment Manager
+- REST Client extension (for testing API calls)
 
 ---
 
@@ -132,17 +173,46 @@ source .venv/bin/activate
 ```
 
 ### Step 4: Install Required Python Packages
+
 ```bash
 # Make sure you're in the virtual environment (you should see (.venv))
-# Install packages from requirements.txt
+
+# Install data processing dependencies
 cd "read files"
 pip install -r requirements.txt
 
-# Also install additional packages that might be needed
+# Install AI backend dependencies  
+cd ../backend
+pip install -r requirements.txt
+
+# Install any additional packages that might be needed
 pip install python-dotenv matplotlib seaborn pandas xarray
 ```
 
-### Step 5: Configure VS Code for Python
+### Step 5: Configure Environment Variables
+
+Create a `.env` file in the `read files/` directory:
+
+```bash
+cd "read files"
+# Create .env file (use your favorite editor)
+nano .env  # or: code .env in VS Code
+```
+
+Add this content (replace with your actual API key):
+```env
+# Database Configuration
+DB_NAME=argo_data
+DB_USER=nexion
+DB_PASSWORD=nexion
+DB_HOST=localhost
+DB_PORT=5432
+
+# Google Gemini API Key (get from https://aistudio.google.com/)
+GOOGLE_API_KEY=your_actual_api_key_here
+```
+
+### Step 6: Configure VS Code for Python
 1. Open VS Code in your project folder:
    ```bash
    code "/home/nexion/Desktop/SIH"
@@ -248,7 +318,174 @@ python argo_data_viewer.py
 
 ---
 
+## 🤖 How to Use the AI API
+
+### NEW: The AI-Powered Way to Query Data!
+
+Instead of learning SQL or complex Python code, you can now ask questions in natural language!
+
+### Step 1: Get Your Free Google Gemini API Key
+
+1. **Visit Google AI Studio**: https://aistudio.google.com/
+2. **Sign in** with your Google account  
+3. **Create API Key**: Click "Get API Key" → "Create API Key"
+4. **Copy the API key** (starts with "AIza...")
+
+### Step 2: Configure Your Environment
+
+Create/edit the `.env` file in the `read files/` directory:
+
+```bash
+# Navigate to read files directory
+cd "read files"
+
+# Create or edit .env file
+nano .env  # or use VS Code: code .env
+```
+
+Add this content:
+```env
+# Database Configuration  
+DB_NAME=argo_data
+DB_USER=nexion
+DB_PASSWORD=nexion
+DB_HOST=localhost
+DB_PORT=5432
+
+# Google Gemini API Key (paste your key here)
+GOOGLE_API_KEY=AIzaSyBMaYBWhoFUwX6ZH-vU-loH4LZrUsAu_1g
+```
+
+### Step 3: Install Backend Dependencies
+
+```bash
+# Go to backend directory
+cd ../backend
+
+# Install AI API dependencies
+pip install -r requirements.txt
+```
+
+### Step 4: Start the AI API Server
+
+```bash
+# Make sure you're in the backend directory
+cd backend
+
+# Start the FastAPI server with hot reload
+uvicorn main:app --reload
+```
+
+You should see:
+```
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process
+INFO:     Started server process
+INFO:     Application startup complete.
+```
+
+### Step 5: Test Your AI API! 🎉
+
+Open a new terminal (keep the server running) and try these commands:
+
+```bash
+# Ask how many floats are in the database
+curl -X POST "http://127.0.0.1:8000/api/v1/chat" \
+     -H "Content-Type: application/json" \
+     -d '{"question": "How many floats are in the database?"}'
+
+# Get all platform numbers
+curl -X POST "http://127.0.0.1:8000/api/v1/chat" \
+     -H "Content-Type: application/json" \
+     -d '{"question": "Show me all platform numbers"}'
+
+# Get temperature data for a specific float
+curl -X POST "http://127.0.0.1:8000/api/v1/chat" \
+     -H "Content-Type: application/json" \
+     -d '{"question": "Show me temperature and salinity data for float 1902673"}'
+```
+
+### Step 6: Explore the Interactive API Documentation
+
+While your server is running, visit: 
+- **Interactive docs**: http://127.0.0.1:8000/docs
+- **Alternative docs**: http://127.0.0.1:8000/redoc
+
+Here you can:
+- Test different queries interactively
+- See all available endpoints
+- View response formats
+
+### What Questions Can You Ask?
+
+Try asking these types of questions:
+- ❓ "How many floats are in the database?"
+- ❓ "What are the platform numbers?"
+- ❓ "Show me the launch locations of all floats"
+- ❓ "Give me temperature data for float 1902673"
+- ❓ "What is the latest profile date?"
+- ❓ "Show me floats launched after 2020"
+
+The AI will convert your natural language question into SQL and return the results!
+
+---
+
+## 🐍 Traditional Python Scripts
+
 ## 🔧 Troubleshooting Common Issues
+
+### 🤖 AI API Issues
+
+### Issue A1: "Connection refused" when testing API
+**Error:** `curl: (7) Failed to connect to 127.0.0.1 port 8000`
+
+**Solution:**
+```bash
+# Make sure the FastAPI server is running
+cd backend
+uvicorn main:app --reload
+
+# Check if server started successfully - you should see:
+# INFO:     Uvicorn running on http://127.0.0.1:8000
+```
+
+### Issue A2: "Google API key not found"
+**Error:** `DefaultCredentialsError: No API_KEY found`
+
+**Solution:**
+```bash
+# Check your .env file exists and has the correct key
+cd "read files"
+ls -la .env    # Should show the file exists
+cat .env       # Should show your GOOGLE_API_KEY
+
+# If missing, add it:
+echo "GOOGLE_API_KEY=your_actual_key_here" >> .env
+```
+
+### Issue A3: "Rate limit exceeded" 
+**Error:** `429 Resource has been exhausted`
+
+**Solution:**
+- Free tier allows 15 requests per minute
+- Wait 1 minute and try again
+- Or upgrade to paid tier for higher limits
+
+### Issue A4: Server starts but API calls fail
+**Error:** `Internal server error` or `500 error`
+
+**Solution:**
+```bash
+# Check if database is accessible
+cd "read files"
+python -c "import psycopg2; print('DB connection OK')"
+
+# Restart the API server
+cd ../backend  
+uvicorn main:app --reload
+```
+
+### 🐍 Traditional Python Issues
 
 ### Issue 1: "Module not found" Error
 **Error:** `ModuleNotFoundError: No module named 'netCDF4'`
